@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101735">
+<title>The Starling Line</title>
+<meta name="description" content="Watch a winter train carry sparks into the stars. Tap the sky to draw a constellation with a little red fox.">
+<meta property="og:title" content="The Starling Line">
+<meta property="og:type" content="website">
+<meta property="og:description" content="A pixel-art night train, a watchful fox, and four constellations.">
+<meta property="og:url" content="https://sayhiben.github.io/the-starling-line/">
+<meta property="og:image" content="https://sayhiben.github.io/the-starling-line/The%20Starling%20Line.png">
+<meta property="og:image:alt" content="A fox watches a train pass beneath a golden constellation in a snowy mountain valley.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Crect width='20' height='20' rx='4' fill='%23161b40'/%3E%3Cpath d='M10 1L12 8 18 10 12 12 10 19 8 12 2 10 8 8Z' fill='%23ffcf83'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0a112b;color:#fff3d4;width:100%;height:100%;overflow:hidden}
+canvas{image-rendering:pixelated;width:100%;height:100%;display:block;touch-action:manipulation}
+body{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body.sleep canvas{cursor:none}
+#actions{position:fixed;bottom:max(env(safe-area-inset-bottom),18px);right:max(env(safe-area-inset-right),18px);display:flex;align-items:center;padding:2px 4px;border-radius:26px;background:rgba(5,12,35,.72);outline:1px solid #b6c3ff31;box-shadow:0 5px 18px #050c232b;opacity:1;transition:opacity .24s}
+.sleep #actions:not(:focus-within):not(:hover){opacity:0;transition-duration:1.15s}
+button{background:none;color:#fff1d7;border:none;padding:10px;cursor:pointer;display:grid;place-items:center;width:43px;height:43px;border-radius:50%;touch-action:manipulation}
+button[hidden],button[aria-pressed=true] .off,button[aria-pressed=false] .on{display:none}
+button:hover{background:#8cb7ff26;color:#fff}
+button:focus-visible{outline:2px solid #ffc979}
+button:active{transform:scale(.94)}
+svg{height:20px;width:20px;fill:currentColor}
+#music[aria-pressed=true]{color:#ffcc76}
+@media(prefers-reduced-motion:reduce){#actions{transition:none}}
+</style>
+</head>
+<body>
+<canvas role="img" aria-label="The Starling Line. A red fox watches a steam train cross a moonlit lake. Embers from the chimney drift up into the northern lights and become constellations."></canvas>
+<nav aria-label="Playback" id="actions">
+  <button type="button" id="music" aria-pressed="false" aria-label="Music" title="Play music (M)">
+    <svg aria-hidden="true" viewBox="0 0 20 20">
+      <path d="M2 7h4l5-4v14l-5-4H2z"/>
+      <g fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round">
+        <path class="off" d="m14 8 4 4m0-4-4 4"/>
+        <path class="on" d="M14 7q2 3 0 6M17 4q4 6 0 12"/>
+      </g>
+    </svg>
+  </button>
+  <button type="button" id="run" aria-label="Pause" title="Pause (Space)">
+    <svg aria-hidden="true" viewBox="0 0 20 20"><path id="playIcon" d="M5 4h3v12H5zm7 0h3v12h-3z"/></svg>
+  </button>
+  <button type="button" id="wide" aria-label="Full screen" title="Full screen (F)">
+    <svg aria-hidden="true" viewBox="0 0 20 20"><path id="expand" fill="none" stroke="currentColor" stroke-width="1.9" d="M3 8V3H8m4 0h5v5m0 4v5h-5m-4 0H3v-5"/></svg>
+  </button>
+</nav>
+<audio id="sound" preload="none" loop src="music/Starling.mp3"></audio>
+<script defer src="src/start.js"></script>
+<script defer src="src/valley.js"></script>
+<script defer src="src/banks.js"></script>
+<script defer src="src/rail.js"></script>
+<script defer src="fox.js"></script>
+<script defer src="src/air.js"></script>
+<script defer src="src/show.js"></script>
+</body>
+</html>
